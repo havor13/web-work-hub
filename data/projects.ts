@@ -1,4 +1,6 @@
-export type Thumb = "target" | "rows" | "dots" | "grid" | "progress";
+export const THUMBS = ["target", "rows", "dots", "grid", "progress"] as const;
+
+export type Thumb = (typeof THUMBS)[number];
 
 export type Project = {
   slug: string;
@@ -8,11 +10,13 @@ export type Project = {
   live: string;
   source: string;
   thumb: Thumb;
+  image?: string | null;
 };
 
 export const projects: Project[] = [
   {
     slug: "homecoming",
+    image: "/projects/homecoming.png",
     name: "Homecoming",
     description:
       "A community platform for returned missionaries, with invite-only sign-up, profiles, circles, chat, video calls, jobs and mentoring.",
@@ -23,6 +27,7 @@ export const projects: Project[] = [
   },
   {
     slug: "foothill-commons",
+    image: "/projects/foothill-commons.png",
     name: "Foothill Commons",
     description:
       "A community app for BYU students, with groups, course circles, alumni connections, events and chat.",
@@ -33,6 +38,7 @@ export const projects: Project[] = [
   },
   {
     slug: "studycircle",
+    image: "/projects/studycircle.png",
     name: "StudyCircle",
     description:
       "A study group platform where students share posts and resources, chat in real time, track study time and schedule sessions.",
@@ -43,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skill-share-hub",
+    image: "/projects/skill-share-hub.png",
     name: "Skill Share Hub",
     description:
       "A community learning platform for sharing short, practical tutorials, with search, category filters, ratings and comments.",
@@ -53,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-study-planner",
+    image: "/projects/smart-study-planner.png",
     name: "Smart Study Planner",
     description:
       "A planner that helps students organise study tasks, deadlines and exams, with a calendar and progress charts.",

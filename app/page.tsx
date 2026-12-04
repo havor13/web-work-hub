@@ -1,7 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects } from "@/data/projects";
+import { getPublishedProjects } from "@/lib/projects";
 import { services, site } from "@/data/site";
 
 const wrap = "mx-auto w-full max-w-[1120px] px-8";
@@ -10,17 +8,10 @@ const btnPrimary =
 const btnOutline =
   "inline-flex min-h-11 items-center rounded-lg border border-[#3a414d] px-6 py-3 font-semibold hover:border-[#5a6270]";
 
-// A card shows a real screenshot when public/projects/<slug>.png exists,
-// and falls back to the drawn shape when it does not.
-const screenshots = new Set(
-  projects
-    .filter((p) =>
-      fs.existsSync(path.join(process.cwd(), "public", "projects", `${p.slug}.png`)),
-    )
-    .map((p) => p.slug),
-);
+export const revalidate = 60;
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getPublishedProjects();
   return (
     <main id="top">
       <header className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-6`}>
@@ -98,11 +89,14 @@ export default function Home() {
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.length === 0 && (
+            <p className="text-muted">Projects are coming soon.</p>
+          )}
           {projects.map((p) => (
             <ProjectCard
               key={p.slug}
               project={p}
-              image={screenshots.has(p.slug) ? `/projects/${p.slug}.png` : undefined}
+              image={p.image ?? undefined}
             />
           ))}
         </div>
